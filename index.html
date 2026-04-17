@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Msika Premium | Africa's #1 B2B Marketing & E-commerce Platform</title>
+    <!-- Google Fonts & Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --msika-red: #D32F2F;
+            --msika-red-dark: #B71C1C;
+            --msika-red-light: #FEF2F2;
+            --msika-grey-dark: #0F172A;
+            --msika-grey: #475569;
+            --msika-grey-light: #F1F5F9;
+            --msika-white: #FFFFFF;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+            --shadow-md: 0 8px 20px rgba(0,0,0,0.06);
+            --shadow-lg: 0 20px 30px -12px rgba(0,0,0,0.12);
+            --transition: all 0.25s ease;
+            --exchange-rate: 25.5;
+        }
+
+        .price-zmw:before {
+            content: "ZMW ";
+            font-weight: 600;
+        }
+
+        /* SIDENAV - premium left menu */
+        .sidenav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FEF7F6 100%);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            padding: 32px 0 24px;
+            transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border-right: 1px solid rgba(211,47,47,0.12);
+            overflow-y: auto;
+        }
+
+        .sidenav-header {
+            padding: 0 24px 24px 24px;
+            border-bottom: 2px solid var(--msika-red-light);
+            margin-bottom: 24px;
+        }
+        .sidenav-header h3 {
+            color: var(--msika-red);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+        .sidenav-header p {
+            font-size: 0.7rem;
+            color: var(--msika-grey);
+            margin-top: 6px;
+        }
+
+        .sidenav-menu {
+            list-style: none;
+            padding: 0 16px;
+        }
+        .sidenav-menu li {
+            margin: 4px 0;
+        }
+        .sidenav-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 18px;
+            border-radius: 14px;
+            font-weight: 500;
+            color: var(--msika-grey-dark);
+            transition: var(--transition);
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+        .sidenav-menu li a i {
+            width: 24px;
+            color: var(--msika-red);
+            font-size: 1.2rem;
+        }
+        .sidenav-menu li a:hover {
+            background: var(--msika-red-light);
+            color: var(--msika-red);
+            transform: translateX(6px);
+            text-decoration: none;
+        }
+
+        .hot-offer-side {
+            background: linear-gradient(135deg, var(--msika-red), #e04e4e);
+            margin: 28px 20px;
+            padding: 20px 16px;
+            border-radius: 24px;
+            color: white;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Mobile Menu Button - refined to be inline with logo area */
+        .mobile-menu-btn {
+            position: relative;
+            background: var(--msika-red);
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 30px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            border: none;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .mobile-menu-btn:hover {
+            background: var(--msika-red-dark);
+            transform: scale(0.97);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(3px);
+            z-index: 999;
+            display: none;
+        }
+
+        @media (max-width: 1024px) {
+            .sidenav {
+                transform: translateX(-100%);
+            }
+            .sidenav.open {
+                transform: translateX(0);
+            }
+            .mobile-menu-btn {
+                display: flex;
+            }
+            .overlay.active {
+                display: block;
+            }
+        }
+
+        /* HEADER: inline flexible layout preventing overlap */
+        .main-header {
+            background: white;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+            margin-left: 280px;
+            transition: margin-left 0.3s ease;
+        }
+
+        .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 28px;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 16px;
+        }
+
+        /* Left group: menu button + logo inline */
+        .nav-left-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-shrink: 0;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+        .logo span:first-child { color: var(--msika-red); }
+        .logo span:last-child { color: var(--msika-grey-dark); }
+        .tagline { font-size: 0.65rem; color: var(--msika-grey); margin-top: 2px; letter-spacing: -0.2px; }
+
+        .search-bar {
+            flex: 1;
+            max-width: 460px;
+            min-width: 200px;
+            display: flex;
+            background: var(--msika-grey-light);
+            border-radius: 48px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: var(--transition);
+        }
+        .search-bar:focus-within {
+            border-color: var(--msika-red);
+            box-shadow: 0 0 0 3px rgba(211,47,47,0.1);
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 10px 18px;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 0.9rem;
+        }
+        .search-bar button {
+            background: var(--msika-red);
+            border: none;
+            padding: 0 22px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+        .search-bar button:hover {
+            background: var(--msika-red-dark);
+        }
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .cart-icon {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            color: var(--msika-grey-dark);
+            text-decoration: none;
+            background: var(--msika-grey-light);
+            padding: 8px 14px;
+            border-radius: 40px;
+            transition: var(--transition);
+        }
+        .cart-icon i { font-size: 1.2rem; color: var(--msika-red); }
+        .cart-icon:hover {
+            background: var(--msika-red-light);
+            transform: translateY(-1px);
+        }
+
+        /* Main content area */
+        .main-container {
+            margin-left: 280px;
+            padding: 28px 36px 56px;
+            transition: margin-left 0.3s ease;
+        }
+
+        /* Mobile & tablet adjustments: make everything inline and avoid overlap */
+        @media (max-width: 1024px) {
+            .main-header {
+                margin-left: 0;
+            }
+            .main-container {
+                margin-left: 0;
+                padding: 20px 18px 40px;
+            }
+            .navbar {
+                padding: 12px 16px;
+                gap: 12px;
+            }
+            .nav-left-group {
+                gap: 12px;
+            }
+            .logo h1 {
+                font-size: 1.35rem;
+            }
+            .tagline {
+                display: none; /* reduces clutter on mobile, keeps inline clean */
+            }
+            .search-bar {
+                order: 3;
+                width: 100%;
+                max-width: 100%;
+                margin-top: 6px;
+                flex-basis: 100%;
+            }
+            .nav-icons {
+                gap: 12px;
+            }
+            .cart-icon {
+                padding: 6px 12px;
+                font-size: 0.85rem;
+            }
+            .cart-icon span {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+            .nav-left-group {
+                flex: 1;
+            }
+            .nav-icons {
+                justify-content: flex-end;
+            }
+            .cart-icon span {
+                display: inline-block;
+            }
+            .search-bar {
+                margin-top: 8px;
+            }
+            .hero-section {
+                padding: 24px 18px;
+            }
+            .hero-content h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Hero section */
+        .hero-section {
+            background: linear-gradient(115deg, #FFF5F5 0%, #FFFFFF 100%);
+            border-radius: 32px;
+            padding: 40px 36px;
+            margin-bottom: 48px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid rgba(211,47,47,0.08);
+            box-shadow: var(--shadow-sm);
+        }
+        .hero-content { flex: 1.2; }
+        .hero-badge {
+            background: var(--msika-red);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 24px;
+        }
+        .hero-content h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(125deg, #0F172A, #D32F2F);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-image img { width: 240px; border-radius: 28px; box-shadow: var(--shadow-md); object-fit: cover; }
+
+        /* Categories grid */
+        .categories-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 24px 0 40px;
+        }
+        .category-item {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid #eef2f6;
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-decoration: none;
+        }
+        .category-item:hover {
+            border-color: var(--msika-red);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .category-item i { font-size: 1rem; color: var(--msika-red); }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin: 48px 0 28px;
+        }
+        .section-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            position: relative;
+        }
+        .section-header h2:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--msika-red);
+            border-radius: 4px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 28px;
+            margin: 20px 0 56px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #edf2f7;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+        .product-img {
+            background: #FAFCFF;
+            text-align: center;
+            padding: 28px 20px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .product-img img {
+            max-width: 160px;
+            max-height: 150px;
+            object-fit: contain;
+            transition: transform 0.25s;
+        }
+        .product-info {
+            padding: 18px 18px 22px;
+        }
+        .product-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .product-price {
+            color: var(--msika-red);
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 10px 0;
+            color: #f59e0b;
+            font-size: 0.8rem;
+        }
+        .btn-action {
+            width: 100%;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+        .btn-cart {
+            background: var(--msika-red);
+            color: white;
+        }
+        .btn-cart:hover {
+            background: var(--msika-red-dark);
+            transform: scale(0.98);
+        }
+        .btn-contact {
+            background: #1e6f3f;
+            color: white;
+        }
+        .btn-contact:hover {
+            background: #0f5a32;
+        }
+
+        .marketing-banner {
+            background: linear-gradient(105deg, #0F172A 0%, #1e293b 100%);
+            border-radius: 32px;
+            padding: 40px 36px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 48px 0;
+            color: white;
+        }
+        .banner-btn {
+            background: var(--msika-red);
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            transition: 0.2s;
+            text-decoration: none;
+            color: white;
+        }
+        .footer {
+            background: #0A0F1C;
+            color: #9ca3af;
+            margin-top: 70px;
+            padding: 52px 0 28px;
+            border-top: 4px solid var(--msika-red);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+        .footer-col h4 { color: white; margin-bottom: 22px; font-size: 1rem; position: relative; display: inline-block; }
+        .footer-col h4:after { content: ''; width: 35px; height: 2px; background: var(--msika-red); position: absolute; bottom: -8px; left: 0; }
+        .footer-col a, .footer-col p { display: block; margin-bottom: 10px; font-size: 0.85rem; transition: 0.2s; color: #9ca3af; text-decoration: none; }
+        .footer-col a:hover { color: var(--msika-red); transform: translateX(3px); text-decoration: none; }
+        .dev-credit {
+            background: #05080f;
+            margin-top: 40px;
+            padding: 18px 24px;
+            text-align: center;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid #1e2a3a;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 32px;
+            font-size: 0.75rem;
+            border-top: 1px solid #1f2a3e;
+            margin-top: 32px;
+        }
+
+        /* Cart & Modals */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            z-index: 1100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .cart-modal.active { visibility: visible; opacity: 1; }
+        .cart-window {
+            background: white;
+            width: 90%;
+            max-width: 720px;
+            max-height: 85vh;
+            border-radius: 32px;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+        .cart-header { padding: 22px 26px; border-bottom: 1px solid #eef2f6; display: flex; justify-content: space-between; align-items: center; }
+        .cart-item { display: flex; gap: 16px; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid #f0f2f5; flex-wrap: wrap; align-items: center; }
+        .cart-summary { background: #f8fafc; padding: 22px; border-radius: 24px; margin: 20px; }
+        .pay-btn { background: var(--msika-red); width: 100%; border: none; padding: 14px; border-radius: 60px; color: white; font-weight: 700; cursor: pointer; font-size: 1rem; }
+        .fullscreen-payment {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 10%, #0F172A, #030712);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .fullscreen-payment.active { visibility: visible; opacity: 1; }
+        .payment-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(16px);
+            border-radius: 56px;
+            padding: 52px 40px;
+            max-width: 500px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .home-btn {
+            background: var(--msika-red);
+            padding: 14px 36px;
+            border-radius: 60px;
+            color: white;
+            border: none;
+            margin-top: 28px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 28px;
+            left: 28px;
+            background: #1e293b;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 60px;
+            z-index: 1200;
+            opacity: 0;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            box-shadow: var(--shadow-md);
+        }
+        .toast-msg.show { opacity: 1; }
+        @media (max-width: 640px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            .hero-content h2 { font-size: 1.4rem; }
+            .hero-section { padding: 24px 18px; }
+            .section-header h2 { font-size: 1.4rem; }
+            .marketing-banner { padding: 28px 20px; text-align: center; gap: 18px; justify-content: center; }
+            .cart-icon span { display: none; }
+            .cart-icon i { margin-right: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDENAV -->
+<div class="sidenav" id="sideNav">
+    <div class="sidenav-header">
+        <h3><i class="fas fa-chart-line"></i> Msika Boost</h3>
+        <p>Africa's #1 Marketing & B2B Channel</p>
+    </div>
+    <ul class="sidenav-menu">
+        <li><a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="#"><i class="fas fa-bullhorn"></i> Marketing Tools</a></li>
+        <li><a href="#"><i class="fas fa-chart-simple"></i> Analytics Hub</a></li>
+        <li><a href="#"><i class="fas fa-store"></i> Seller Central</a></li>
+        <li><a href="#"><i class="fas fa-truck-fast"></i> Logistics & Shipping</a></li>
+        <li><a href="#"><i class="fas fa-percent"></i> Promotions & Deals</a></li>
+        <li><a href="#"><i class="fas fa-headset"></i> Support Center</a></li>
+    </ul>
+    <div class="hot-offer-side">
+        <i class="fas fa-fire fa-2x"></i>
+        <p style="margin-top: 12px; font-weight: 700;">🔥 3 Months Free Listing</p>
+        <small>For verified African vendors</small>
+    </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<header class="main-header">
+    <div class="navbar">
+        <div class="nav-left-group">
+            <div class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></div>
+            <div class="logo">
+                <h1><span>Msika</span><span> Premium</span></h1>
+                <div class="tagline">The #1 Marketing Platform in Africa</div>
+            </div>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search products, suppliers, categories...">
+            <button id="searchBtn"><i class="fas fa-search"></i> Search</button>
+        </div>
+        <div class="nav-icons">
+            <a href="#" id="openCartBtn" class="cart-icon"><i class="fas fa-shopping-cart"></i> <span id="cartCountBadge">Cart</span></a>
+        </div>
+    </div>
+</header>
+
+<main class="main-container">
+    <div class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-globe"></i> Pan-African Trade Hub</div>
+            <h2>Connect, Market & Sell<br>Across <span style="color:#D32F2F;">Africa</span></h2>
+            <p style="margin: 22px 0; font-size:1rem; color:#475569;">Millions of buyers, premium marketing tools, and seamless logistics. Join the fastest-growing B2B ecosystem.</p>
+            <button class="btn-cart" id="exploreBtn" style="width: auto; padding: 12px 32px; font-size:0.9rem;">Start Selling →</button>
+        </div>
+        <div class="hero-image"><img src="https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg?auto=compress&cs=tinysrgb&w=400" alt="African marketplace"></div>
+    </div>
+
+    <div class="categories-grid" id="categoryList">
+        <div class="category-item" data-cat="Electronics"><i class="fas fa-microchip"></i><span>Electronics</span></div>
+        <div class="category-item" data-cat="Fashion"><i class="fas fa-tshirt"></i><span>Fashion</span></div>
+        <div class="category-item" data-cat="Bags"><i class="fas fa-bag-shopping"></i><span>Bags</span></div>
+        <div class="category-item" data-cat="Vehicles"><i class="fas fa-car"></i><span>Vehicles</span></div>
+        <div class="category-item" data-cat="Home"><i class="fas fa-couch"></i><span>Home</span></div>
+        <div class="category-item" data-cat="Office"><i class="fas fa-chair"></i><span>Office</span></div>
+        <div class="category-item" data-cat="Sports"><i class="fas fa-bicycle"></i><span>Sports</span></div>
+    </div>
+
+    <div class="section-header"><h2>🔥 Trending on Msika</h2><a href="#" style="color: var(--msika-red); font-weight:500; text-decoration:none;">View all →</a></div>
+    <div class="product-grid" id="productGrid"></div>
+
+    <div class="marketing-banner">
+        <div><h3 style="font-size:1.7rem; font-weight:700;">🚀 Become a Verified Seller</h3><p style="margin-top:8px;">Access premium marketing campaigns & real-time analytics</p></div>
+        <a href="#" class="banner-btn">Apply Now →</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col"><h4>Msika Premium</h4><p>#1 Marketing & E‑commerce Platform in Africa. Empowering local entrepreneurs and global trade.</p><div style="display:flex;gap:18px;margin-top:16px;font-size:1.2rem;"><i class="fab fa-facebook-f"></i><i class="fab fa-twitter"></i><i class="fab fa-instagram"></i><i class="fab fa-linkedin-in"></i></div></div>
+        <div class="footer-col"><h4>Contact Info</h4><p><i class="fas fa-phone-alt"></i> +260 776 674 744</p><p><i class="fas fa-envelope"></i> hello@msikapremium.africa</p><p><i class="fas fa-map-marker-alt"></i> Eastern Zambia, Sinda District</p><p><i class="fas fa-building"></i> Montas Lab Technologies</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><a href="#">Sell on Msika</a><a href="#">Advertise with us</a><a href="#">Marketing Resources</a><a href="#">Become Affiliate</a></div>
+        <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Returns & Refunds</a><a href="#">Compliance</a></div>
+    </div>
+    <div class="dev-credit">
+        <i class="fas fa-code"></i> Designed & Developed by <strong>Amon Saikonde</strong> (Software Engineer) | Montas Lab Technologies, Eastern Zambia, Sinda. <br>
+        <i class="fas fa-mobile-alt"></i> +260776674744 | &copy; 2025 Msika Premium — Innovative Marketing Channel for Africa.
+    </div>
+    <div class="copyright">All rights reserved. Msika Premium — The number one marketing platform in Africa.</div>
+</footer>
+
+<div id="cartModal" class="cart-modal"><div class="cart-window"><div class="cart-header"><h2><i class="fas fa-shopping-bag"></i> Shopping Cart</h2><button id="closeCartBtn" style="background:none;border:none;font-size:2rem;cursor:pointer;">&times;</button></div><div id="cartItemsContainer" style="padding:8px 0;"></div><div id="cartSummaryArea"></div></div></div>
+<div id="paymentFullModal" class="fullscreen-payment"><div class="payment-card"><i class="fas fa-check-circle" style="font-size:5rem; color:#D32F2F;"></i><h2 style="color:white; margin:24px 0;">Demo Project</h2><p style="color:#cbd5e1;">On the main project you will be directed to the secure payment gateway. Thank you for trusting Msika Premium!</p><button id="backHomeBtn" class="home-btn"><i class="fas fa-home"></i> Back to Home</button></div></div>
+<div id="toastMsg" class="toast-msg"></div>
+
+<script>
+    const EXCHANGE_RATE = 25.5;
+    function convertToZMW(usd) { return Math.round(usd * EXCHANGE_RATE); }
+    const products = [
+        { id: 1, name: "HP LaserJet Pro M428fdw", priceUSD: 489.99, rating: 4.7, image: "https://images.pexels.com/photos/38544/imac-apple-macbook-computer-38544.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop", category: "Electronics", type: "normal" },
+        { id: 2, name: "Dell XPS 13 Plus Laptop", priceUSD: 1399.99, rating: 4.9, image: "https://images.pexels.com/photos/303383/pexels-photo-303383.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop", category: "Electronics", type: "normal" },
+        { id: 3, name: "Lenovo ThinkCentre Desktop", priceUSD: 899.99, rating: 4.6, image: "https://images.pexels.com/photos/276452/pexels-photo-276452.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop", category: "Electronics", type: "normal" },
+        { id: 4, name: "Mountain Bike XC 29er", priceUSD: 650.00, rating: 4.8, image: "https://images.pexels.com/photos/100582/pexels-photo-100582.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop", category: "Sports", type: "normal" },
+        { id: 5, name: "Nike Air Zoom Pegasus 40", priceUSD: 129.99, rating: 4.7, image: "https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop", category: "Fashion", type: "normal" },
+        { id: 6, name: "Ergonomic Office Chair", priceUSD: 299.99, rating: 4.6, image: "https://images.pexels.com/photos/1957477/pexels-photo-1957477.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop", category: "Office", type: "normal" },
+        { id: 7, name: "Solid Wood Conference Table", priceUSD: 1199.00, rating: 4.9, image: "https://images.pexels.com/photos/1293261/pexels-photo-1293261.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop", category: "Office", type: "normal" },
+        { id: 8, name: "Michelin Car Tires (Set of 4)", priceUSD: 899.95, rating: 4.9, image: "https://images.pexels.com/photos/2288234/pexels-photo-2288234.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop", category: "Vehicles", type: "vehicle" },
+        { id: 9, name: "Tailored Men’s Business Suit", priceUSD: 349.99, rating: 4.8, image: "https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop", category: "Fashion", type: "normal" },
+        { id: 10, name: "Canon PIXMA Printer", priceUSD: 199.00, rating: 4.5, image: "https://images.pexels.com/photos/38544/imac-apple-macbook-computer-38544.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop", category: "Electronics", type: "normal" },
+        { id: 11, name: "Gaming Desktop RTX 4060", priceUSD: 1499.99, rating: 4.9, image: "https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop", category: "Electronics", type: "normal" },
+        { id: 12, name: "City Commuter Bicycle", priceUSD: 480.00, rating: 4.4, image: "https://images.pexels.com/photos/248547/pexels-photo-248547.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop", category: "Sports", type: "normal" }
+    ];
+    let cart = [];
+    function saveCart() { localStorage.setItem("msikaCart", JSON.stringify(cart)); updateCartBadge(); }
+    function loadCart() { const s = localStorage.getItem("msikaCart"); if(s) cart = JSON.parse(s); updateCartBadge(); }
+    function updateCartBadge() { const total = cart.reduce((s,i)=>s+i.quantity,0); document.getElementById("cartCountBadge").innerText = total > 0 ? `Cart (${total})` : "Cart"; }
+    function showToast(msg) { const t = document.getElementById("toastMsg"); t.innerText = msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2000); }
+    function addToCart(p) { const ex = cart.find(i=>i.id===p.id); if(ex) ex.quantity+=1; else cart.push({...p, quantity:1}); saveCart(); showToast(`${p.name} added to cart 🛒`); if(cartModalActive) renderCartModal(); }
+    let cartModalActive = false;
+    function formatPriceZMW(usd) { return "ZMW " + convertToZMW(usd).toLocaleString(); }
+    function renderProducts(filter = "") {
+        const grid = document.getElementById("productGrid");
+        let filtered = products;
+        if(filter.trim()) { const term = filter.toLowerCase(); filtered = products.filter(p=>p.name.toLowerCase().includes(term)||p.category.toLowerCase().includes(term)); }
+        if(filtered.length===0){ grid.innerHTML="<div style='grid-column:1/-1;text-align:center;padding:70px;background:white;border-radius:32px;'>🔍 No products found</div>"; return; }
+        grid.innerHTML = filtered.map(p => { const isVehicle = p.type === "vehicle"; const priceZMW = formatPriceZMW(p.priceUSD); return `<div class="product-card"><div class="product-img"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/200x200/e2e8f0/2C3E50?text=Product'"></div><div class="product-info"><div class="product-title">${p.name}</div><div class="product-price">${priceZMW}</div><div class="rating"><i class="fas fa-star"></i> ${p.rating} (1.2k+ orders)</div>${isVehicle ? `<button class="btn-action btn-contact" data-name="${p.name}"><i class="fas fa-phone-alt"></i> Contact Dealer</button>` : `<button class="btn-action btn-cart" data-id="${p.id}" data-name="${p.name}" data-price="${p.priceUSD}" data-img="${p.image}"><i class="fas fa-cart-plus"></i> Add to Cart</button>`}</div></div>`; }).join('');
+        document.querySelectorAll('.btn-cart').forEach(btn => btn.addEventListener('click', () => addToCart({ id: parseInt(btn.dataset.id), name: btn.dataset.name, priceUSD: parseFloat(btn.dataset.price), image: btn.dataset.img, type: "normal" })));
+        document.querySelectorAll('.btn-contact').forEach(btn => btn.addEventListener('click', () => alert(`📞 Contact dealer for ${btn.dataset.name}: Call +260776674744 or email trade@msikapremium.africa`)));
+    }
+    function renderCartModal() { /* same robust logic */ 
+        const container = document.getElementById("cartItemsContainer"), summaryDiv = document.getElementById("cartSummaryArea");
+        if(cart.length===0){ container.innerHTML=`<div style="text-align:center;padding:60px;"><i class="fas fa-shopping-cart" style="font-size:3rem; opacity:0.5;"></i><p>Your cart is empty</p></div>`; summaryDiv.innerHTML=""; return; }
+        let html = ""; cart.forEach(item => { html += `<div class="cart-item"><div style="display:flex;gap:14px;flex:2;"><img src="${item.image}" style="width:60px;height:60px;object-fit:contain;border-radius:12px;"><div><strong>${item.name}</strong><div>${formatPriceZMW(item.priceUSD)} each</div></div></div><div><button class="qty-btn" data-id="${item.id}" data-delta="-1">-</button> ${item.quantity} <button class="qty-btn" data-id="${item.id}" data-delta="1">+</button> <button class="remove-item" data-id="${item.id}"><i class="fas fa-trash-alt"></i></button></div></div>`; });
+        container.innerHTML = html; const totalUSD = cart.reduce((s,i)=>s+(i.priceUSD*i.quantity),0); const totalZMW = convertToZMW(totalUSD);
+        summaryDiv.innerHTML = `<div class="cart-summary"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.3rem;"><span>Total Amount</span><span>ZMW ${totalZMW.toLocaleString()}</span></div><button id="checkoutBtn" class="pay-btn">💳 Proceed to Payment</button></div>`;
+        document.querySelectorAll('.qty-btn').forEach(btn => btn.addEventListener('click', () => { const id = parseInt(btn.dataset.id), delta = parseInt(btn.dataset.delta); const idx = cart.findIndex(i=>i.id===id); if(idx!==-1){ const nq = cart[idx].quantity+delta; if(nq<=0) cart.splice(idx,1); else cart[idx].quantity=nq; saveCart(); renderCartModal(); } }));
+        document.querySelectorAll('.remove-item').forEach(btn => btn.addEventListener('click', () => { cart = cart.filter(i=>i.id!==parseInt(btn.dataset.id)); saveCart(); renderCartModal(); }));
+        document.getElementById("checkoutBtn")?.addEventListener("click", () => { document.getElementById("cartModal").classList.remove("active"); document.getElementById("paymentFullModal").classList.add("active"); });
+    }
+    function openCart() { document.getElementById("cartModal").classList.add("active"); cartModalActive=true; renderCartModal(); }
+    function closeCart() { document.getElementById("cartModal").classList.remove("active"); cartModalActive=false; }
+    const sideNav = document.getElementById("sideNav"), mobileBtn = document.getElementById("mobileMenuBtn"), overlayDiv = document.getElementById("overlay");
+    function closeSideNav() { sideNav.classList.remove("open"); overlayDiv.classList.remove("active"); }
+    mobileBtn.addEventListener("click", () => { sideNav.classList.add("open"); overlayDiv.classList.add("active"); });
+    overlayDiv.addEventListener("click", closeSideNav);
+    document.addEventListener("DOMContentLoaded", () => { loadCart(); renderProducts("");
+        document.getElementById("searchBtn").addEventListener("click", () => renderProducts(document.getElementById("searchInput").value));
+        document.getElementById("searchInput").addEventListener("keypress", e => { if(e.key==="Enter") renderProducts(e.target.value); });
+        document.getElementById("openCartBtn").addEventListener("click", (e) => { e.preventDefault(); openCart(); });
+        document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+        document.getElementById("cartModal").addEventListener("click", (e) => { if(e.target === document.getElementById("cartModal")) closeCart(); });
+        document.getElementById("exploreBtn").addEventListener("click", () => { renderProducts(""); document.getElementById("searchInput").value = ""; });
+        document.getElementById("backHomeBtn").addEventListener("click", () => { document.getElementById("paymentFullModal").classList.remove("active"); });
+        document.querySelectorAll(".category-item").forEach(cat => { cat.addEventListener("click", () => { const category = cat.getAttribute("data-cat"); const filtered = products.filter(p=>p.category===category); const grid = document.getElementById("productGrid"); if(filtered.length===0) grid.innerHTML="<div style='text-align:center;padding:40px;'>No items</div>"; else { grid.innerHTML = filtered.map(p=>{ const isV=p.type==="vehicle"; const pz = formatPriceZMW(p.priceUSD); return `<div class="product-card"><div class="product-img"><img src="${p.image}"></div><div class="product-info"><div class="product-title">${p.name}</div><div class="product-price">${pz}</div>${isV?`<button class="btn-action btn-contact" data-name="${p.name}">Contact Dealer</button>`:`<button class="btn-action btn-cart" data-id="${p.id}" data-name="${p.name}" data-price="${p.priceUSD}" data-img="${p.image}">Add to Cart</button>`}</div></div>`; }).join('');
+                        document.querySelectorAll('.btn-cart').forEach(btn=>{ btn.addEventListener('click',()=>{ addToCart({ id:parseInt(btn.dataset.id), name:btn.dataset.name, priceUSD:parseFloat(btn.dataset.price), image:btn.dataset.img }); }); });
+                        document.querySelectorAll('.btn-contact').forEach(btn=>{ btn.addEventListener('click',()=>{ alert(`Contact dealer: +260776674744`); }); });
+                    } document.getElementById("searchInput").value = ""; });
+        });
+    });
+</script>
+</body>
+</html>
